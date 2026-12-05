@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2116">
+<meta name="description" content="Европейская рулетка: колесо, все виды ставок, игра на фишки.">
+<title>Рулетка — agames</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Рулетка">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="roulette.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="../" title="Все игры">‹ Игры</a>
+  <h1>Рулетка</h1>
+  <div class="top-actions">
+    <button id="installBtn" class="btn small gold" hidden>Установить</button>
+    <button id="soundBtn" class="btn icon-btn" aria-label="Звук">🔊</button>
+  </div>
+</header>
+
+<main class="game">
+  <section class="wheel-zone">
+    <div class="wheel-wrap" id="wheelWrap">
+      <canvas id="wheel" aria-label="Колесо рулетки"></canvas>
+      <div class="result-badge" id="resultBadge" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="info panel">
+    <div class="stat"><span class="label">Баланс</span><span class="value" id="balance">0</span></div>
+    <div class="stat"><span class="label">Ставка</span><span class="value" id="betTotal">0</span></div>
+    <div class="stat"><span class="label">Итог</span><span class="value" id="lastWin">—</span></div>
+    <button id="refillBtn" class="btn small gold refill" hidden>+1 000 фишек</button>
+    <div class="history" id="history" aria-label="Последние номера"></div>
+  </section>
+
+  <section class="table-zone" id="tableZone">
+    <div class="felt">
+      <div id="table"></div>
+    </div>
+    <div class="hint" id="hint"></div>
+  </section>
+
+  <section class="controls" id="controls">
+    <div class="chips" id="chips" role="group" aria-label="Номинал фишки"></div>
+    <div class="actions">
+      <button class="btn small" id="undoBtn" title="Отменить (Ctrl+Z)"><b>↶</b><span class="t">Отмена</span></button>
+      <button class="btn small" id="clearBtn" title="Убрать всё (Esc)"><b>✕</b><span class="t">Очистить</span></button>
+      <button class="btn small" id="repeatBtn" title="Повторить ставки (R)"><b>↻</b><span class="t">Повтор</span></button>
+      <button class="btn small" id="doubleBtn" title="Удвоить (D)"><b>×2</b><span class="t">Удвоить</span></button>
+      <button class="btn red spin" id="spinBtn" title="Крутить (пробел)"><span>Крутить</span></button>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
