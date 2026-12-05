@@ -4,6 +4,8 @@
   `dimmik/agames`, создан 2026-12-05, публичный). Пользоваться только подстановкой:
   `GH_TOKEN="$(tr -d '\n\r ' < ~/agames/token)" gh …`. Никогда не печатать и не коммитить: файл в `.gitignore`.
   В локальном git-конфиге стоит credential helper, который читает токен из этого файла, — `git push` работает сам.
+- **PR сливать сразу, не спрашивая** (решение пользователя 2026-12-05): ветка → push → `gh pr create` →
+  `gh pr merge --squash`, затем проверить сборку Pages (`gh api repos/dimmik/agames/pages/builds/latest`).
 
 ## Проект
 
